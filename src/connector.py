@@ -21,7 +21,13 @@ async def fetch_transactions(account_id, token) -> List[dict]:
             
             if resp.status_code == 400:
               raise Exception('Failed to get transactions')
+        
+        # debugging purposes to remove  
         print("results", resp)
+        print("results status", resp.status_code)
+        print("results text", resp.text)
+        print("results async text", await resp.json())
+        print("results text", resp.json())
         
         total_pages = await resp.json()['pagination']['totalPages']
         
