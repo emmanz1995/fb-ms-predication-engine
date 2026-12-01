@@ -21,8 +21,9 @@ async def fetch_transactions(account_id, token) -> List[dict]:
             
             if resp.status_code == 400:
               raise Exception('Failed to get transactions')
+        print("results", resp)
         
-        total_pages = resp.json()['pagination']['totalPages']
+        total_pages = await resp.json()['pagination']['totalPages']
         
         for page in range(1, total_pages + 1):
             async with httpx.AsyncClient() as client:
